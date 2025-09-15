@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Marathi - Interactive Language Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <button class="back-btn" onclick="goBack()" style="display: none;">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+
+        <!-- Landing Page -->
+        <div id="home" class="page active">
+            <div class="header">
+                <div class="mascot">🕉</div>
+                <h1>नमस्कार! Welcome to Learn Marathi</h1>
+                <h2>Your Interactive Marathi Language Journey</h2>
+                <p class="intro-text">
+                    I'm your dedicated Marathi tutor bot, here to guide you through an exciting journey of learning one of India's most beautiful languages!
+                </p>
+            </div>
+
+            <div class="session-plan">
+                <h3><i class="fas fa-bullseye"></i> Your Learning Adventure Includes:</h3>
+                <ul class="feature-list">
+                    <li><i class="fas fa-book"></i> Interactive phrase teaching with pronunciation guides</li>
+                    <li><i class="fas fa-theater-masks"></i> Real-world role-play scenarios</li>
+                    <li><i class="fas fa-brain"></i> Engaging quizzes and challenges</li>
+                    <li><i class="fas fa-chart-line"></i> Personal progress tracking</li>
+                    <li><i class="fas fa-landmark"></i> Rich cultural insights</li>
+                    <li><i class="fas fa-users"></i> Community learning experiences</li>
+                </ul>
+            </div>
+
+            <div class="nav-grid">
+                <div class="nav-card" onclick="showPage('phrases')">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Learn Basic Phrases</h3>
+                    <p>Start with essential Marathi phrases for daily conversations</p>
+                </div>
+                
+                <div class="nav-card" onclick="showPage('roleplay')">
+                    <i class="fas fa-theater-masks"></i>
+                    <h3>Practice Scenarios</h3>
+                    <p>Interactive role-plays for real-world situations</p>
+                </div>
+                
+                <div class="nav-card" onclick="showPage('quiz')">
+                    <i class="fas fa-brain"></i>
+                    <h3>Test Your Skills</h3>
+                    <p>Fun quizzes to reinforce your learning</p>
+                </div>
+                
+                <div class="nav-card" onclick="showPage('progress')">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Track Progress</h3>
+                    <p>Monitor your learning journey and achievements</p>
+                </div>
+                
+                <div class="nav-card" onclick="showPage('culture')">
+                    <i class="fas fa-landmark"></i>
+                    <h3>Cultural Insights</h3>
+                    <p>Discover Marathi traditions, festivals, and customs</p>
+                </div>
+                
+                <div class="nav-card" onclick="showPage('community')">
+                    <i class="fas fa-users"></i>
+                    <h3>Join Community</h3>
+                    <p>Connect with fellow learners and practice together</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Basic Phrases Page -->
+        <div id="phrases" class="page">
+            <div class="header">
+                <h2><i class="fas fa-comments"></i> Essential Marathi Phrases</h2>
+                <p>Master these fundamental phrases to start your Marathi conversations!</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <p id="progress-text">Progress: 0/5 phrases completed</p>
+            </div>
+
+            <div id="phrase-container">
+                <!-- Phrases will be loaded here by JavaScript -->
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn primary" onclick="startPhraseLesson()">
+                    <i class="fas fa-play"></i> Start Learning Phrases
+                </button>
+                <button class="btn secondary" onclick="showPage('home')">
+                    <i class="fas fa-home"></i> Back to Home
+                </button>
+            </div>
+        </div>
+
+        <!-- Role-Play Scenarios Page -->
+        <div id="roleplay" class="page">
+            <div class="header">
+                <h2><i class="fas fa-theater-masks"></i> Interactive Role-Play Scenarios</h2>
+                <p>Practice Marathi in real-world situations!</p>
+            </div>
+
+            <div class="nav-grid">
+                <div class="nav-card" onclick="startRolePlay('shopping')">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Shopping at Market</h3>
+                    <p>Learn to bargain and buy items in Marathi</p>
+                </div>
+                
+                <div class="nav-card" onclick="startRolePlay('travel')">
+                    <i class="fas fa-train"></i>
+                    <h3>Travel & Directions</h3>
+                    <p>Navigate Maharashtra like a local</p>
+                </div>
+                
+                <div class="nav-card" onclick="startRolePlay('festival')">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Festival Celebrations</h3>
+                    <p>Join Ganpati and other festive conversations</p>
+                </div>
+                
+                <div class="nav-card" onclick="startRolePlay('restaurant')">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Dining Out</h3>
+                    <p>Order delicious Maharashtrian food</p>
+                </div>
+            </div>
+
+            <div id="roleplay-content" style="display: none;">
+                <!-- Role-play content will be loaded here -->
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn secondary" onclick="showPage('home')">
+                    <i class="fas fa-home"></i> Back to Home
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Page -->
+        <div id="quiz" class="page">
+            <div class="header">
+                <h2><i class="fas fa-brain"></i> Marathi Knowledge Quiz</h2>
+                <p>Test your understanding and earn badges!</p>
+                <div id="quiz-score" class="score-display">Score: 0/0</div>
+            </div>
+
+            <div id="quiz-container">
+                <!-- Quiz questions will be loaded here -->
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn primary" onclick="startQuiz()">
+                    <i class="fas fa-play"></i> Start Quiz
+                </button>
+                <button class="btn" onclick="resetQuiz()">
+                    <i class="fas fa-redo"></i> Try Again
+                </button>
+                <button class="btn secondary" onclick="showPage('home')">
+                    <i class="fas fa-home"></i> Back to Home
+                </button>
+            </div>
+        </div>
+
+        <!-- Progress Dashboard -->
+        <div id="progress" class="page">
+            <div class="header">
+                <h2><i class="fas fa-chart-line"></i> Your Learning Progress</h2>
+                <p>Track your achievements and continue your journey!</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card streak">
+                    <i class="fas fa-fire"></i>
+                    <h3>Current Streak</h3>
+                    <div class="stat-number" id="streak-count">5</div>
+                    <p>Days learning</p>
+                </div>
+
+                <div class="stat-card points">
+                    <i class="fas fa-star"></i>
+                    <h3>Total Points</h3>
+                    <div class="stat-number" id="total-points">250</div>
+                    <p>Points earned</p>
+                </div>
+
+                <div class="stat-card badges">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Badges Earned</h3>
+                    <div class="stat-number" id="badge-count">3</div>
+                    <p>Achievements</p>
+                </div>
+            </div>
+
+            <div class="achievement-section">
+                <h3><i class="fas fa-medal"></i> Recent Achievements</h3>
+                <div id="badges-container">
+                    <span class="badge">First Steps 👶</span>
+                    <span class="badge">Quiz Master 🧠</span>
+                    <span class="badge">Culture Explorer 🏛</span>
+                </div>
+            </div>
+
+            <div class="recommendations">
+                <h3><i class="fas fa-lightbulb"></i> Recommended Next Steps:</h3>
+                <ul class="recommendation-list">
+                    <li><i class="fas fa-theater-masks"></i> Try the Restaurant role-play scenario</li>
+                    <li><i class="fas fa-book"></i> Learn 5 more basic phrases</li>
+                    <li><i class="fas fa-landmark"></i> Explore Marathi festivals section</li>
+                </ul>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn secondary" onclick="showPage('home')">
+                    <i class="fas fa-home"></i> Back to Home
+                </button>
+            </div>
+        </div>
+
+        <!-- Cultural Insights Page -->
+        <div id="culture" class="page">
+            <div class="header">
+                <h2><i class="fas fa-landmark"></i> Marathi Culture & Traditions</h2>
+                <p>Immerse yourself in the rich heritage of Maharashtra!</p>
+            </div>
+
+            <div class="cultural-section festivals">
+                <h3><i class="fas fa-calendar-alt"></i> Major Festivals</h3>
+                <div class="culture-grid">
+                    <div class="culture-card">
+                        <h4>🐘 Ganesh Chaturthi</h4>
+                        <p>गणेश चतुर्थी - The most beloved festival celebrating Lord Ganesha</p>
+                    </div>
+                    <div class="culture-card">
+                        <h4>🌾 Gudi Padwa</h4>
+                        <p>गुढी पाडवा - Marathi New Year celebration</p>
+                    </div>
+                    <div class="culture-card">
+                        <h4>💃 Navratri</h4>
+                        <p>नवरात्री - Nine nights of dance and devotion</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cultural-section food">
+                <h3><i class="fas fa-utensils"></i> Traditional Food</h3>
+                <div class="culture-grid">
+                    <div class="culture-card">
+                        <h4>🫓 Puran Poli</h4>
+                        <p>पुरण पोळी - Sweet flatbread stuffed with jaggery and lentils</p>
+                    </div>
+                    <div class="culture-card">
+                        <h4>🌶 Vada Pav</h4>
+                        <p>वडा पाव - Mumbai's iconic spicy potato fritter burger</p>
+                    </div>
+                    <div class="culture-card">
+                        <h4>🥘 Bhel Puri</h4>
+                        <p>भेळ पूरी - Crunchy puffed rice snack with chutneys</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="etiquette-section">
+                <h3><i class="fas fa-hands"></i> Cultural Etiquette Tips</h3>
+                <ul class="etiquette-list">
+                    <li>Always greet elders with "नमस्कार" (Namaskar) with folded hands</li>
+                    <li>Remove shoes before entering homes and temples</li>
+                    <li>Use both hands when giving or receiving items</li>
+                    <li>Address people with appropriate honorifics like "जी" (ji)</li>
+                    <li>Family relationships are very important in Marathi culture</li>
+                </ul>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn secondary" onclick="showPage('home')">
+                    <i class="fas fa-home"></i> Back to Home
+                </button>
+            </div>
+        </div>
+
+        <!-- Community Page -->
+        <div id="community" class="page">
+            <div class="header">
+                <h2><i class="fas fa-users"></i> Learning Community</h2>
+                <p>Connect, practice, and learn together with fellow Marathi enthusiasts!</p>
+            </div>
+
+            <div class="community-grid">
+                <div class="community-card practice">
+                    <i class="fas fa-comments"></i>
+                    <h3>Practice Groups</h3>
+                    <p>Join conversation groups for different skill levels</p>
+                    <button class="btn">Join Group Chat</button>
+                </div>
+
+                <div class="community-card challenges">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Weekly Challenges</h3>
+                    <p>Compete in fun language challenges with other learners</p>
+                    <button class="btn">View Leaderboard</button>
+                </div>
+
+                <div class="community-card speaking">
+                    <i class="fas fa-microphone"></i>
+                    <h3>Speaking Sessions</h3>
+                    <p>Live pronunciation practice with native speakers</p>
+                    <button class="btn">Schedule Session</button>
+                </div>
+            </div>
+
+            <div class="events-section">
+                <h3><i class="fas fa-calendar"></i> Upcoming Events</h3>
+                <div class="event-card ganpati">
+                    <h4><i class="fas fa-theater-masks"></i> Virtual Ganpati Festival Celebration</h4>
+                    <p>Tomorrow at 7 PM IST - Learn festival songs and traditions</p>
+                </div>
+                <div class="event-card story">
+                    <h4><i class="fas fa-book"></i> Beginner's Story Time</h4>
+                    <p>Friday at 6 PM IST - Listen to simple Marathi stories</p>
+                </div>
+                <div class="event-card cooking">
+                    <h4><i class="fas fa-utensils"></i> Cooking Class in Marathi</h4>
+                    <p>Sunday at 5 PM IST - Learn to cook while practicing language</p>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn secondary" onclick="showPage('home')">
+                    <i class="fas fa-home"></i> Back to Home
+                </button>
+            </div>
+        </div>
+
+        <!-- Completion Page -->
+        <div id="completion" class="page">
+            <div class="header">
+                <div class="mascot">🎉</div>
+                <h2>Congratulations!</h2>
+                <p>You've completed this module successfully!</p>
+            </div>
+
+            <div class="completion-achievement">
+                <h3><i class="fas fa-trophy"></i> Module Completed!</h3>
+                <div class="final-score">
+                    Score: <span id="final-score">0</span>/100
+                </div>
+                <div id="completion-badges">
+                    <!-- Badges will be added here -->
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn primary" onclick="restartModule()">
+                    <i class="fas fa-redo"></i> Restart This Module
+                </button>
+                <button class="btn" onclick="exploreMore()">
+                    <i class="fas fa-compass"></i> Explore More Modules
+                </button>
+                <button class="btn secondary" onclick="showPage('home')">
+                    <i class="fas fa-home"></i> Home
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script src="audio.js"></script>
+    <script src="server.js"></script>
+</body>
+</html>
